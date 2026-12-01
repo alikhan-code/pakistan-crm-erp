@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pakistan CRM &amp; ERP</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(135deg, #0b2545 0%, #13315c 55%, #0891b2 100%);
+    color: #fff;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    -webkit-user-select: none;
+  }
+  h1 { font-size: 24px; letter-spacing: 0.5px; }
+  p { margin-top: 8px; font-size: 14px; opacity: 0.9; }
+  .spinner {
+    margin-top: 22px;
+    width: 34px; height: 34px;
+    border: 4px solid rgba(255,255,255,0.3);
+    border-top-color: #22d3ee;
+    border-radius: 50%;
+    animation: spin 0.9s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .note { margin-top: 18px; font-size: 11px; opacity: 0.65; }
+</style>
+</head>
+<body>
+  <h1>Pakistan CRM &amp; ERP</h1>
+  <p>Starting the app, please wait&hellip;</p>
+  <div class="spinner"></div>
+  <div class="note">If this window stays for more than a minute,<br>an error message will appear with the exact reason.</div>
+</body>
+</html>
