@@ -1,0 +1,9 @@
+# Docker build context — never copy these into the image
+node_modules
+data
+dist
+electron
+tests
+.git
+*.log
+web-deploy
