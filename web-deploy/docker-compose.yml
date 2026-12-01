@@ -1,0 +1,60 @@
+# Pakistan CRM & ERP — web deployment (app + Caddy reverse proxy)
+#
+# WHY Caddy shares the app container's network (network_mode: "service:app"):
+# the server binds 127.0.0.1 by design (see server/index.js). A separate
+# container reaching it via "app:8080" would be refused, because 127.0.0.1
+# inside the app container is not the Docker bridge network. By sharing the
+# app container's network namespace, Caddy's reverse_proxy 127.0.0.1:8080
+# reaches the server, while ports 80/443 are the only ones published to the
+# host. Port 8080 itself is NEVER exposed to the internet.
+#
+# DOMAIN: set it in the .env file next to this compose file (deploy.sh writes
+# it for you). Examples:
+#   DOMAIN=203.0.113.10.sslip.io     (free, no domain purchase needed)
+#   DOMAIN=crm.myshop.pk            (your own domain, A-record -> VM IP)
+# Caddy gets a free Let's Encrypt HTTPS certificate automatically for it.
+
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: web-deploy/Dockerfile
+    image: pakcrm-erp:latest
+    container_name: pakcrm-app
+    restart: unless-stopped
+    environment:
+      PORT: "8080"
+      PAKCRM_DATA_DIR: /app/data
+      NODE_ENV: production
+    volumes:
+      - pakcrm-data:/app/data
+    # Ports are published HERE because Caddy shares this container's network.
+    ports:
+      - "80:80"
+      - "443:443"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/api/meta').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: pakcrm-caddy
+    restart: unless-stopped
+    network_mode: "service:app"
+    depends_on:
+      app:
+        condition: service_healthy
+    environment:
+      DOMAIN: ${DOMAIN:?DOMAIN must be set in .env (deploy.sh writes it)}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  pakcrm-data:
+  caddy-data:
+  caddy-config:
