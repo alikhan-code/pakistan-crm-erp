@@ -1,0 +1,67 @@
+{
+  "name": "pakistan-crm-erp",
+  "version": "1.0.3",
+  "description": "Pakistan All-in-One CRM & ERP — multi-tenant, 25 business types, Super Admin, licensing",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js",
+    "test": "node tests/api.test.mjs",
+    "test:help": "echo Run: npm start in one terminal, then npm test in another (server must be running on port 8080 with a FRESH data folder)",
+    "dist": "electron-builder",
+    "dist:portable": "electron-builder --win portable"
+  },
+  "license": "Proprietary",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "call-bind-apply-helpers": "^1.0.2",
+    "exceljs": "^4.4.0",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "pdfkit": "^0.21.0"
+  },
+  "devDependencies": {
+    "electron": "^36.9.5",
+    "electron-builder": "^25.1.8"
+  },
+  "productName": "Pakistan CRM & ERP",
+  "author": "Pakistan CRM & ERP",
+  "build": {
+    "appId": "com.pakcrm.erp",
+    "productName": "Pakistan CRM & ERP",
+    "copyright": "Copyright © 2026 Pakistan CRM & ERP",
+    "directories": {
+      "output": "dist"
+    },
+    "includeSubNodeModules": true,
+    "files": [
+      "electron/**/*",
+      "server/**/*",
+      "public/**/*",
+      "package.json",
+      "node_modules/call-bind-apply-helpers/**/*",
+      "node_modules/es-abstract-get/**/*",
+      "node_modules/archiver-utils/**/*",
+      "node_modules/side-channel-list/**/*",
+      "node_modules/side-channel-map/**/*",
+      "node_modules/side-channel-weakmap/**/*"
+    ],
+    "win": {
+      "signAndEditExecutable": false,
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "oneClick": true,
+      "perMachine": false,
+      "shortcutName": "Pakistan CRM & ERP"
+    },
+    "portable": {
+      "artifactName": "Pakistan-CRM-ERP-Portable-${version}.exe"
+    }
+  }
+}
