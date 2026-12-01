@@ -1,0 +1,16 @@
+# Caddy reverse proxy for Pakistan CRM & ERP.
+# {$DOMAIN} comes from the caddy container's environment (set in .env by deploy.sh).
+# Caddy automatically gets a free Let's Encrypt HTTPS certificate for the domain.
+# <PUBLIC_IP>.sslip.io works too — it is a public wildcard DNS service that
+# resolves to your VM's IP, so no domain purchase is needed.
+{$DOMAIN} {
+	reverse_proxy 127.0.0.1:8080
+
+	# Security headers
+	header {
+		Strict-Transport-Security "max-age=31536000;"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "SAMEORIGIN"
+		Referrer-Policy "no-referrer-when-downgrade"
+	}
+}
